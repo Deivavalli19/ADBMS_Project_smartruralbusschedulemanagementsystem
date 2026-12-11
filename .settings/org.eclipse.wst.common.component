@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?><project-modules id="moduleCoreId" project-version="1.5.0">
+                    
+    
+    
+    
+    <wb-module deploy-name="SmartRuralBusScheduleManagementSystem">
+                        
+        
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/src"/>
+                        
+        
+        <wb-resource deploy-path="/" source-path="/bin"/>
+        <wb-resource deploy-path="/" source-path="/webContent"/>
+                                
+        
+        
+        <dependent-module archiveName="mysql-connector-j-26.7.0.jar" deploy-path="/WEB-INF/lib" handle="module:/classpath/lib/E:/ADBMS PROJECT/mysql-connector-j-26.7.0.jar">
+                                                
+            
+            
+            <dependency-type>uses</dependency-type>
+                                            
+        
+        
+        </dependent-module>
+                                        
+        
+        
+        
+        <property name="context-root" value="SmartRuralBusScheduleManagementSystem"/>
+                                        
+        
+        
+        
+        <property name="java-output-path" value="/SmartRuralBusScheduleManagementSystem/bin"/>
+                                    
+    
+    
+    
+    </wb-module>
+                
+
+
+
+</project-modules>

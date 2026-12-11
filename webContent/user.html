@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Bus Schedule - SRBSMS</title>
+<link rel="stylesheet" href="style.css?v=2">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f7fa;
+            color: #172b4d;
+        }
+        header {
+            background-color: #064b80;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        header h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 15px;
+            font-weight: bold;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .container {
+            max-width: 520px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+        .container h2 {
+            margin-bottom: 20px;
+            color: #064b80;
+            text-align: center;
+            font-size: 20px;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #333;
+            font-size: 14px;
+        }
+        select, input[type="date"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+            background-color: #fff;
+        }
+        select:focus, input[type="date"]:focus {
+            border-color: #07538c;
+            outline: none;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 5px;
+            background-color: #07538c;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: #053b63;
+        }
+        footer {
+            margin-top: 50px;
+            background: #064b80;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Smart Rural Bus Schedule Management System</h1>
+    <nav>
+        <a href="home.jsp">Home</a>
+        <a href="user.html">Search Bus</a>
+        <a href="login.jsp">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h2>Search Bus Schedule</h2>
+    <form action="searchBus" method="post" onsubmit="return validateSearch();">
+        <label for="source">Source Village</label>
+        <select name="source" id="source" required>
+            <option value="">-- Select Source --</option>
+            <option value="Pennagaram">Pennagaram</option>
+            <option value="Palacode">Palacode</option>
+            <option value="Harur">Harur</option>
+            <option value="Mettur">Mettur</option>
+            <option value="Attur">Attur</option>
+            <option value="Pollachi">Pollachi</option>
+            <option value="Bhavani">Bhavani</option>
+            <option value="Rasipuram">Rasipuram</option>
+            <option value="Hosur">Hosur</option>
+            <option value="Dharmapuri">Dharmapuri</option>
+            <option value="Dharapuram">Dharapuram</option>
+            <option value="Salem">Salem</option>
+        </select>
+
+        <label for="destination">Destination Village</label>
+        <select name="destination" id="destination" required>
+            <option value="">-- Select Destination --</option>
+            <option value="Pennagaram">Pennagaram</option>
+            <option value="Palacode">Palacode</option>
+            <option value="Harur">Harur</option>
+            <option value="Mettur">Mettur</option>
+            <option value="Attur">Attur</option>
+            <option value="Pollachi">Pollachi</option>
+            <option value="Bhavani">Bhavani</option>
+            <option value="Rasipuram">Rasipuram</option>
+            <option value="Hosur">Hosur</option>
+            <option value="Dharmapuri">Dharmapuri</option>
+            <option value="Dharapuram">Dharapuram</option>
+            <option value="Salem">Salem</option>
+        </select>
+
+        <label for="travelDate">Travel Date (Optional)</label>
+        <input type="date" name="travelDate" id="travelDate">
+
+        <button type="submit">Search Bus</button>
+    </form>
+</div>
+
+<footer>
+    © 2026 Smart Rural Bus Schedule Management System
+</footer>
+
+<script>
+function validateSearch() {
+    var source = document.getElementById("source").value.trim();
+    var destination = document.getElementById("destination").value.trim();
+
+    if (source === "") {
+        alert("Please select a Source location.");
+        return false;
+    }
+    if (destination === "") {
+        alert("Please select a Destination location.");
+        return false;
+    }
+    if (source.toLowerCase() === destination.toLowerCase()) {
+        alert("Source and Destination cannot be the same.");
+        return false;
+    }
+    return true;
+}
+</script>
+
+</body>
+</html>
